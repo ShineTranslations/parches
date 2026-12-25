@@ -1,0 +1,26 @@
+[
+  {
+    "titulo": "Juego de ejemplo",
+    "portada": "",
+    "descripcion": "Traducción completa al castellano de textos y menús.",
+    "version": "1.0",
+    "peso": "45 MB",
+    "instrucciones": [
+      "Descomprime el ZIP.",
+      "Copia los archivos en la carpeta del juego.",
+      "Inicia el juego."
+    ],
+    "url": "https://github.com/USUARIO/REPO/releases/download/parches/juego1.zip"
+  },
+  {
+    "titulo": "Otro juego de ejemplo",
+    "portada": "",
+    "descripcion": "Traducción de diálogos y menús.",
+    "version": "2.1",
+    "peso": "600 MB",
+    "instrucciones": [
+      "Ejecuta el instalador y elige la carpeta del juego."
+    ],
+    "url": "https://github.com/USUARIO/REPO/releases/download/parches/juego2.zip"
+  }
+]
