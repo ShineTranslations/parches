@@ -1,16 +1,18 @@
 :root { color-scheme: dark; --fondo:#181a3d; --panel:#23265a; --texto:#f4f5ff; --suave:#b7bbe6; --sub:#ffe14d; }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 52rem; padding: 2rem 1rem; background: var(--fondo); color: var(--texto); font: 1rem/1.6 'Atkinson Hyperlegible', system-ui, sans-serif; }
-h1, h2 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.1; margin: 0; }
-h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); }
-.subtitulo { color: var(--sub); font-size: 1.25rem; text-shadow: 0 2px 0 #000; }
-input { width: 100%; padding: .8rem 1rem; font: inherit; color: inherit; background: var(--panel); border: 2px solid transparent; border-radius: 6px; }
-article { display: grid; grid-template-columns: 7rem 1fr; gap: 1.25rem; padding: 1.75rem 0; border-bottom: 1px solid var(--panel); }
-.portada { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--panel); border-radius: 4px; display: grid; place-items: center; font: 800 2.5rem 'Bricolage Grotesque', sans-serif; color: var(--sub); }
-h2 { font-size: 1.5rem; }
-p { margin: .5rem 0; }
-.datos { color: var(--suave); }
-.boton { display: inline-block; margin: .5rem 0; padding: .65rem 1.4rem; background: var(--sub); color: #14152e; font-weight: 700; text-decoration: none; border-radius: 6px; }
+body { margin: 0 auto; max-width: 62rem; padding: 0 1rem 2rem; background: var(--fondo); color: var(--texto); font: 1rem/1.6 'Atkinson Hyperlegible', system-ui, sans-serif; }
+h1, h2, h3, .marca { font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.15; }
+a { color: var(--sub); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; border-bottom: 2px solid var(--sub); }
+.marca { font-size: 1.6rem; text-decoration: none; }
+nav a { color: var(--texto); margin-left: 1rem; text-decoration: none; }
+.lema { font-size: clamp(2rem, 7vw, 3.5rem); margin: 3rem 0 2rem; max-width: 16ch; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem; }
+.tarjeta { background: var(--panel); border-radius: 8px; overflow: hidden; color: var(--texto); text-decoration: none; }
+.tarjeta div { padding: 0 1rem 1rem; }
+.portada { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: linear-gradient(160deg, #3b3f8f, #e79a3c); }
+progress { width: 100%; height: .6rem; accent-color: var(--sub); }
+.boton { display: inline-block; margin: 0 .75rem .75rem 0; padding: .65rem 1.4rem; background: var(--sub); color: #14152e; font-weight: 700; text-decoration: none; border-radius: 6px; }
+.suave, footer { color: var(--suave); }
+footer { margin-top: 3rem; font-size: .9rem; }
 :focus-visible { outline: 3px solid var(--sub); outline-offset: 3px; }
-summary { cursor: pointer; }
-@media (max-width: 30rem) { article { grid-template-columns: 1fr; } .portada { width: 8rem; } }

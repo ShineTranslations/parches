@@ -1,5 +1,5 @@
-const lista = document.getElementById('lista');
-const buscar = document.getElementById('buscar');
+const vista = document.getElementById('vista');
+let datos;
 
 const el = (tag, props = {}, ...hijos) => {
   const nodo = Object.assign(document.createElement(tag), props);
@@ -7,27 +7,49 @@ const el = (tag, props = {}, ...hijos) => {
   return nodo;
 };
 
-const ficha = p => el('article', {},
-  p.portada
-    ? el('img', { className: 'portada', src: p.portada, alt: `Portada de ${p.titulo}`, loading: 'lazy' })
-    : el('div', { className: 'portada', ariaHidden: 'true' }, p.titulo[0]),
-  el('div', {},
-    el('h2', {}, p.titulo),
-    el('p', {}, p.descripcion),
-    el('p', { className: 'datos' }, `Versión ${p.version}, ${p.peso}`),
-    el('a', { className: 'boton', href: p.url }, 'Descargar parche'),
-    el('details', {}, el('summary', {}, 'Cómo instalarlo'),
-      el('ol', {}, ...p.instrucciones.map(i => el('li', {}, i))))));
+const portada = p => p.portada
+  ? el('img', { className: 'portada', src: p.portada, alt: '' })
+  : el('span', { className: 'portada' });
+
+const avance = p => Object.entries(p.progreso).map(([fase, n]) =>
+  el('label', {}, `${fase}: ${n} %`, el('progress', { max: 100, value: n })));
+
+const rejilla = () => el('div', { className: 'rejilla' }, ...datos.proyectos.map(p =>
+  el('a', { className: 'tarjeta', href: `#${p.id}` }, portada(p),
+    el('div', {}, el('h3', {}, p.titulo), ...avance(p)))));
+
+const ficha = p => [
+  el('h1', {}, p.titulo),
+  el('p', {}, p.descripcion),
+  ...avance(p),
+  el('h2', {}, 'Descargas'),
+  el('p', {}, ...p.descargas.map(d => d.url
+    ? el('a', { className: 'boton', href: d.url }, `Descargar para ${d.plataforma}`)
+    : el('span', { className: 'boton suave', style: 'background:var(--panel)' }, `${d.plataforma}: próximamente`))),
+  el('h2', {}, 'Cómo instalarlo'),
+  el('ol', {}, ...p.instrucciones.map(i => el('li', {}, i)))
+];
+
+function pintar() {
+  const ruta = location.hash.slice(1);
+  const proyecto = datos.proyectos.find(p => p.id === ruta);
+  let contenido;
+  if (proyecto) contenido = ficha(proyecto);
+  else if (ruta === 'proyectos') contenido = [el('h1', {}, 'Proyectos'), rejilla()];
+  else if (ruta === 'equipo') contenido = [el('h1', {}, 'Equipo'),
+    el('ul', {}, ...datos.equipo.map(m => el('li', {}, `${m.nombre}: ${m.rol}`)))];
+  else contenido = [
+    el('h1', { className: 'lema' }, datos.lema),
+    el('h2', {}, 'Proyectos'), rejilla(),
+    el('h2', {}, 'Noticias'),
+    ...datos.noticias.map(n => el('article', {}, el('h3', {}, n.titulo),
+      el('p', { className: 'suave' }, n.fecha), el('p', {}, n.texto)))
+  ];
+  vista.replaceChildren(...contenido);
+  scrollTo(0, 0);
+}
 
 fetch('parches.json')
   .then(r => r.json())
-  .then(parches => {
-    const pintar = () => {
-      const q = buscar.value.trim().toLowerCase();
-      const vistos = parches.filter(p => p.titulo.toLowerCase().includes(q));
-      lista.replaceChildren(...(vistos.length ? vistos.map(ficha) : [el('p', {}, 'No hay parches con ese nombre.')]));
-    };
-    buscar.addEventListener('input', pintar);
-    pintar();
-  })
-  .catch(() => { lista.textContent = 'No se ha podido cargar el catálogo. Recarga la página.'; });
+  .then(d => { datos = d; addEventListener('hashchange', pintar); pintar(); })
+  .catch(() => { vista.textContent = 'No se ha podido cargar la web. Revisa las comas y comillas de parches.json.'; });
