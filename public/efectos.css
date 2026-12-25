@@ -1,0 +1,10 @@
+.tarjeta { display: block; position: relative; border: 2px solid transparent; transition: transform .25s, border-color .25s, box-shadow .25s; }
+.tarjeta:hover, .tarjeta:focus-visible { transform: translateY(-8px) scale(1.02); border-color: var(--sub); box-shadow: 0 14px 30px #0008, 0 0 22px #ffe14d44; }
+.tarjeta:active { transform: scale(.97); }
+.tarjeta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, #fff3 50%, transparent 65%); transform: translateX(-110%); pointer-events: none; }
+.tarjeta:hover::after { transform: translateX(110%); transition: transform .7s; }
+.boton { transition: transform .15s, filter .15s; }
+a.boton:hover { transform: translateY(-3px); filter: brightness(1.1); }
+a.boton:active { transform: scale(.95); }
+.pendiente { background: var(--panel); color: var(--suave); }
+@media (prefers-reduced-motion: reduce) { .tarjeta, .tarjeta::after, .boton { transition: none !important; } .tarjeta:hover, a.boton:hover { transform: none; } .tarjeta::after { display: none; } }
