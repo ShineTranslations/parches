@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shinetranslations.pages.dev/sitemap.xml
