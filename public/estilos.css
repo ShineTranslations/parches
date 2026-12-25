@@ -1,0 +1,18 @@
+:root { color-scheme: dark; --fondo:#181a3d; --panel:#23265a; --texto:#f4f5ff; --suave:#b7bbe6; --sub:#ffe14d; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 62rem; padding: 0 1rem 2rem; background: var(--fondo); color: var(--texto); font: 1rem/1.6 'Atkinson Hyperlegible', system-ui, sans-serif; }
+h1, h2, h3, .marca { font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.15; }
+a { color: var(--sub); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; border-bottom: 2px solid var(--sub); }
+.marca { font-size: 1.6rem; text-decoration: none; }
+nav a { color: var(--texto); margin-left: 1rem; text-decoration: none; }
+.lema { font-size: clamp(2rem, 7vw, 3.5rem); margin: 3rem 0 2rem; max-width: 16ch; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem; }
+.tarjeta { background: var(--panel); border-radius: 8px; overflow: hidden; color: var(--texto); text-decoration: none; }
+.tarjeta div { padding: 0 1rem 1rem; }
+.portada { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: linear-gradient(160deg, #3b3f8f, #e79a3c); }
+progress { width: 100%; height: .6rem; accent-color: var(--sub); }
+.boton { display: inline-block; margin: 0 .75rem .75rem 0; padding: .65rem 1.4rem; background: var(--sub); color: #14152e; font-weight: 700; text-decoration: none; border-radius: 6px; }
+.suave, footer { color: var(--suave); }
+footer { margin-top: 3rem; font-size: .9rem; }
+:focus-visible { outline: 3px solid var(--sub); outline-offset: 3px; }
