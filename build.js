@@ -45,8 +45,39 @@ const avance = p => Object.entries(p.progreso)
 
 const rejilla = (h) => `<div class="rejilla">${d.proyectos.map(p => `
 <a class="tarjeta" href="/${p.id}/">
-${p.portada ? `<img class="portada" src="/${e(p.portada)}" alt="Portada de ${e(p.titulo)}" loading="lazy">` : '<span class="portada"></span>'}
+${p.portada ? `<img class="portada" src="${e(new URL(p.portada, WEB + '/').href)}" alt="Portada de ${e(p.titulo)}" loading="lazy">` : '<span class="portada"></span>'}
 <div><${h}>${e(p.titulo)}</${h}>${avance(p)}</div></a>`).join('')}</div>`;
+
+// Busca en SteamGridDB las portadas que falten. La clave se guarda en Cloudflare, nunca en GitHub.
+async function portadas() {
+  const clave = process.env.STEAMGRIDDB_KEY;
+  if (!clave) return console.log('Sin STEAMGRIDDB_KEY: no se buscan portadas.');
+  const api = async ruta => {
+    const r = await fetch('https://www.steamgriddb.com/api/v2/' + ruta, { headers: { Authorization: `Bearer ${clave}` } });
+    if (!r.ok) throw new Error(`SteamGridDB respondió ${r.status}`);
+    return (await r.json()).data;
+  };
+  for (const p of d.proyectos) {
+    if (p.portada) continue; // una portada puesta a mano tiene prioridad
+    try {
+      let id = p.steamgrid;
+      if (!Number.isInteger(id)) {
+        const [juego] = await api('search/autocomplete/' + encodeURIComponent(id || p.titulo));
+        if (!juego) throw new Error('juego no encontrado');
+        console.log(`${p.titulo} -> ${juego.name} (${juego.id})`);
+        id = juego.id;
+      }
+      const [imagen] = await api(`grids/game/${id}?dimensions=920x430,460x215&types=static&nsfw=false&humor=false`);
+      if (!imagen) throw new Error('sin imágenes horizontales');
+      p.portada = imagen.url;
+    } catch (err) {
+      console.warn(`Sin portada para ${p.titulo}: ${err.message}`);
+    }
+  }
+}
+
+async function generar() {
+await portadas();
 
 pagina('/', 'ShineTranslations: traducciones de juegos al español', 'Parches de traducción al español hechos por fans: progreso, noticias y descargas de ShineTranslations.',
   `<h1 class="lema">${e(d.lema)}</h1><h2>Proyectos</h2>${rejilla('h3')}<h2>Noticias</h2>${d.noticias.map(n =>
@@ -73,3 +104,7 @@ for (const p of d.proyectos) {
 fs.writeFileSync('public/404.html', '<!doctype html><meta charset="utf-8"><title>Página no encontrada</title><p>Esta página no existe. <a href="/">Volver al inicio</a></p>');
 fs.writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${WEB}/sitemap.xml\n`);
 fs.writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc></url>`).join('')}</urlset>`);
+
+}
+
+generar();
