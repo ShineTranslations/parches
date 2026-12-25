@@ -12,3 +12,4 @@
 4. Pega ese enlace en `"url"` dentro de `public/parches.json` y haz commit.
 
 Las portadas van en `public/` (ej. `"portada": "juego.jpg"`).
+.
